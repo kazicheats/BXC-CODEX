@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAZU BADAM</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Background video style */
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* Dark overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Card animation */
+    .card {
+      background: #11121a;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      display: flex;
+      gap: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .left {
+      flex: 0 0 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Avatar glow + animation */
+    .avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #00d1ff55;
+      box-shadow: 0 0 20px #00d1ff55;
+      animation: pulse 2s infinite;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px #00d1ff55; }
+      50% { box-shadow: 0 0 25px #00d1ffcc; }
+      100% { box-shadow: 0 0 10px #00d1ff55; }
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+      animation: slideDown 1s ease forwards;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #aaa;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #bbb;
+      background: #1a1c25;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+    .info:hover {
+      transform: scale(1.05);
+      background: #22232f;
+    }
+
+    .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .badge {
+      background: linear-gradient(90deg,#00d1ff33,#7c3cff33);
+      color: #00d1ff;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 5px #00d1ff; }
+      to { box-shadow: 0 0 20px #7c3cff; }
+    }
+
+    .handle {
+      font-size: 15px;
+      font-weight: bold;
+      color: #e0f4ff;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: #bbb;
+      line-height: 1.4;
+    }
+
+    /* Buttons animation */
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg,#ff0000,#ff0000);
+      color: #000000;
+    }
+    .btn-primary:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff0000aa;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #aaa;
+      border: 1px solid #333;
+    }
+    .btn-ghost:hover {
+      transform: scale(1.1);
+      border-color: #fff;
+      color: #fff;
+    }
+
+    @media(max-width:700px){
+      .card{flex-direction:column;align-items:center}
+      .left{flex:unset}
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔊 Background video -->
+  <video class="bg-video" autoplay muted loop>
+    <source src="https://files.catbox.moe/wfzyi9.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <!-- 🔊 Background music -->
+  <audio autoplay loop>
+    <source src="https://files.catbox.moe/ok1zoo.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="card">
+    <div class="left">
+      <div class="avatar">
+        <img src="https://files.catbox.moe/6fdj07.png" alt="Profile">
+      </div>
+      <div class="name">KAZU BADAM</div>
+      <div class="subtitle">PANEL MAKER AND SELLER</div>
+      <div class="info">@BXC-CODEX</div>
+      <div class="info">last seen 1 hour ago</div>
+    </div>
+    <div class="right">
+      <div class="badge">PANEL • SELLER</div>
+      <div class="handle">BXC-CODEX</div>
+      <p class="desc">
+        description: Panel maker & seller — contact for offers and purchase. 
+      </p>
+      <div class="buttons">
+        <button class="btn btn-primary" onclick="window.location.href='//discord.gg/5V5jsbRG4u'">DISCORD</button>
+        <button class="btn btn-ghost" onclick="navigator.clipboard.writeText(location.href)">Copy Link</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
